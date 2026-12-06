@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Money Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Smart Money Tracker</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>จัดการเงินของคุณได้ง่ายขึ้น</h2>
+            <p>บันทึกและติดตามรายรับรายจ่ายของคุณ</p>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="card income">
+                <p>รายรับทั้งหมด</p>
+                <h3 id="total-income">฿0.00</h3>
+            </div>
+
+            <div class="card expense">
+                <p>รายจ่ายทั้งหมด</p>
+                <h3 id="total-expense">฿0.00</h3>
+            </div>
+
+            <div class="card balance">
+                <p>เงินคงเหลือ</p>
+                <h3 id="total-balance">฿0.00</h3>
+            </div>
+
+        </section>
+
+        <!-- Form -->
+        <section class="card transaction-form">
+
+            <h2>เพิ่มรายการใหม่</h2>
+
+            <form id="transaction-form">
+
+                <label for="description">รายละเอียด</label>
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="เช่น เงินเดือน ค่าอาหาร"
+                    maxlength="60"
+                    required
+                >
+
+                <label for="amount">จำนวนเงิน (บาท)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="กรอกจำนวนเงิน"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label for="type">ประเภท</label>
+                <select id="type">
+                    <option value="income">รายรับ</option>
+                    <option value="expense">รายจ่าย</option>
+                </select>
+
+                <button type="submit" class="button">
+                    เพิ่มรายการ
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="card history">
+
+            <h2>ประวัติรายการ</h2>
+
+            <div id="transaction-list" aria-live="polite">
+                <p>ยังไม่มีรายการ</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
