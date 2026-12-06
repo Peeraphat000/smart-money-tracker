@@ -272,10 +272,52 @@ function renderApp() {
     updateDashboard();
 
     displayTransactions();
+    updateChart();
 
 }
 
 
 // 10. เริ่มต้นเว็บไซต์
+
+// ===== Update Income and Expense Chart =====
+
+function updateChart() {
+  // คำนวณรายรับทั้งหมด
+  const income = transactions
+    .filter(item => item.type === "income")
+    .reduce((sum, item) => sum + item.amount, 0);
+
+  // คำนวณรายจ่ายทั้งหมด
+  const expense = transactions
+    .filter(item => item.type === "expense")
+    .reduce((sum, item) => sum + item.amount, 0);
+
+  // หายอดสูงสุดเพื่อใช้คำนวณความยาวกราฟ
+  const maxValue = Math.max(income, expense, 1);
+
+  // คำนวณความกว้างของกราฟเป็นเปอร์เซ็นต์
+  const incomeWidth = (income / maxValue) * 100;
+  const expenseWidth = (expense / maxValue) * 100;
+
+  // ค้นหาองค์ประกอบ HTML
+  const incomeBar = document.getElementById("income-bar");
+  const expenseBar = document.getElementById("expense-bar");
+
+  const incomeValue = document.getElementById(
+    "chart-income-value"
+  );
+
+  const expenseValue = document.getElementById(
+    "chart-expense-value"
+  );
+
+  // แสดงความกว้างของกราฟ
+  incomeBar.style.width = incomeWidth + "%";
+  expenseBar.style.width = expenseWidth + "%";
+
+  // แสดงจำนวนเงิน
+  incomeValue.textContent = formatMoney(income);
+  expenseValue.textContent = formatMoney(expense);
+}
 
 renderApp();
