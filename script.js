@@ -1,3 +1,9 @@
+
+/* =================================
+   SMART MONEY TRACKER
+   ระบบจัดการรายรับรายจ่าย
+================================= */
+
 // 1. เรียกใช้งาน HTML Elements
 
 const form = document.getElementById("transaction-form");
